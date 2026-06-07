@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
+  <title>Barber Man — Complete Your Booking</title>
+  <meta name="description" content="Book your haircut appointment — choose date, cut, time slot, and appointment type." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav container" style="padding: 20px;">
+    <span class="brand">Barber Man</span>
+    <a class="nav-btn" href="index.html">← BACK HOME</a>
+  </nav>
+
+  <section class="book-section container">
+    <div class="book-head">
+      <h2>Book Your Appointment</h2>
+      <p>Fill in the details and claim your time.</p>
+    </div>
+
+    <form id="bookingForm" class="card">
+      <label class="field-label">Select Date</label>
+      <input type="date" id="date" class="text-input" required />
+
+      <label class="field-label">Choose Haircut</label>
+      <div class="grid-2" id="cuts">
+        <div class="option" data-cut="Fade">
+          <div class="opt-title">Fade</div>
+          <div class="opt-desc">Clean blended sides</div>
+        </div>
+        <div class="option" data-cut="Taper Fade">
+          <div class="opt-title">Taper Fade</div>
+          <div class="opt-desc">Sharp tapered edges</div>
+        </div>
+        <div class="option" data-cut="Buzz Cut">
+          <div class="opt-title">Buzz Cut</div>
+          <div class="opt-desc">Short & low maintenance</div>
+        </div>
+        <div class="option" data-cut="Afro Trim">
+          <div class="opt-title">Afro Trim</div>
+          <div class="opt-desc">Shaped & defined</div>
+        </div>
+      </div>
+
+      <label class="field-label">Available Time Slots</label>
+      <div id="slots" class="slots">
+        <div class="slot" data-time="09:00">09:00</div>
+        <div class="slot" data-time="10:00">10:00</div>
+        <div class="slot" data-time="11:00">11:00</div>
+        <div class="slot" data-time="12:00">12:00</div>
+        <div class="slot" data-time="13:00">13:00</div>
+        <div class="slot" data-time="14:00">14:00</div>
+        <div class="slot" data-time="15:00">15:00</div>
+        <div class="slot" data-time="16:00">16:00</div>
+      </div>
+
+      <label class="field-label">Appointment Type</label>
+      <div class="grid-2" id="types">
+        <div class="option" data-type="House Call">
+          <div class="opt-title">House Call</div>
+          <div class="opt-desc">Barber travels to you</div>
+        </div>
+        <div class="option" data-type="Shop Visit">
+          <div class="opt-title">Shop Visit</div>
+          <div class="opt-desc">Come to the chair</div>
+        </div>
+      </div>
+
+      <div id="addressSection" style="display: none;">
+        <label class="field-label">House Call Address</label>
+        <div class="address-input-group">
+          <input type="text" id="streetAddress" class="text-input" placeholder="Street address, house number" />
+          <input type="text" id="citySuburb" class="text-input" placeholder="City / Suburb" />
+          <input type="text" id="postalCode" class="text-input" placeholder="Postal code" />
+        </div>
+        <p class="field-hint">Full address required for house call. Private & secure.</p>
+      </div>
+
+      <label class="field-label">Your Name</label>
+      <input type="text" id="clientName" class="text-input" placeholder="John Doe" required />
+
+      <label class="field-label">Phone Number (WhatsApp)</label>
+      <input type="tel" id="clientPhone" class="text-input" placeholder="0612345678" />
+      <p class="field-hint">We'll send a WhatsApp confirmation if provided</p>
+
+      <button type="submit" class="submit-btn">Book Appointment</button>
+
+      <p id="error" class="msg-error"></p>
+      <p id="message" class="msg-ok"></p>
+    </form>
+  </section>
+
+  <footer class="footer">Barber Man — Walk in a king, walk out sharper.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
